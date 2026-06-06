@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>关于我们 | 校园食光</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="container nav-inner">
+            <a href="index.html" class="logo"><span class="logo-icon">🍜</span>校园食光</a>
+            <button class="nav-toggle" aria-label="菜单">☰</button>
+            <nav class="nav-links">
+                <a href="index.html">首页</a>
+                <a href="category.html">美食分类</a>
+                <a href="detail.html?id=1">美食详情</a>
+                <a href="message.html">留言反馈</a>
+                <a href="about.html" class="active">关于我们</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="page-banner">
+        <h1>关于我们</h1>
+        <p>几个爱吃的同学一起做的小项目，想让校园里好吃的被更多人看到</p>
+        <div class="breadcrumb"><a href="index.html">首页</a> / 关于我们</div>
+    </section>
+
+    <!-- 项目介绍 -->
+    <section class="section">
+        <div class="container">
+            <div class="about-intro">
+                <div class="about-img reveal"><img src="images/about.jpg" alt="校园美食推荐"></div>
+                <div class="reveal">
+                    <h2>校园食光 · 项目介绍</h2>
+                    <p>「校园食光」是我们做的一个校园美食推荐网页，主要给学校里的同学和老师用。我们把食堂、美食街还有周边店铺里大家常吃的东西整理到了一起，做了<b>浏览美食、分类查看、看详情、留言反馈</b>这几个功能。</p>
+                    <p>做这个的初衷其实很简单，就是每次到饭点都不知道吃啥，挺烦的。所以想着把同学们的真实评价收集起来，找吃的时候直接看评分和点评，省点纠结的时间。</p>
+                    <p>网站是我们 Web 前端课程的小组作业，用的是 HTML5、CSS3 加原生 JavaScript 写的，没有用框架，主要练手交互和页面布局。</p>
+                    <div class="about-stats" style="grid-template-columns:repeat(3,1fr);">
+                        <div class="stat"><div class="num">5</div><div class="label">核心页面</div></div>
+                        <div class="stat"><div class="num">12+</div><div class="label">推荐美食</div></div>
+                        <div class="stat"><div class="num">6</div><div class="label">美食分类</div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 项目流程时间线 -->
+    <section class="section">
+        <div class="container">
+            <div class="section-head reveal">
+                <h2>项目流程</h2>
+                <p>从定题目到最后做出来，大概是这么一步步走的</p>
+            </div>
+            <div class="timeline">
+                <div class="timeline-item reveal"><h4>1. 定题目和想清楚要做啥</h4><p>先把题目定成"校园美食推荐网页"，用的人就是学校里的同学老师，然后列了浏览、分类、详情、留言这几个要做的功能。</p></div>
+                <div class="timeline-item reveal"><h4>2. 看看别人怎么做的</h4><p>找了几个校园点餐小程序和美食公众号看，记了它们好用和不好用的地方，最后决定我们就主打"看真实评价、随便逛逛"这个方向。</p></div>
+                <div class="timeline-item reveal"><h4>3. 排页面结构</h4><p>把首页、分类、详情、留言、关于我们这五个页面的关系理了一遍，画了个站点图，后面写代码就照着这个来。</p></div>
+                <div class="timeline-item reveal"><h4>4. 画低保真原型</h4><p>一页一页画线框图，把导航、轮播、卡片、表单这些大概放哪儿先定下来，顺便也画了弹窗、悬浮导航这些小地方。</p></div>
+                <div class="timeline-item reveal"><h4>5. 做高保真效果图</h4><p>定了暖色调的风格，把五个页面的成品样子设计了出来。</p></div>
+                <div class="timeline-item reveal"><h4>6. 写前端代码</h4><p>用 HTML、CSS 和原生 JS 把页面敲出来，做了自动轮播、分类筛选、表单验证这些交互。</p></div>
+                <div class="timeline-item reveal"><h4>7. 部署上线 + 二维码</h4><p>最后把网页打包传到静态托管上，拿到访问链接，再生成个二维码，扫一下就能打开看了。</p></div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-cols">
+                <div class="footer-col brand">
+                    <div class="logo"><span class="logo-icon">🍜</span>校园食光</div>
+                    <p>帮同学找吃的的小网站，评分点评都来自大家，找吃的少纠结。</p>
+                </div>
+                <div class="footer-col">
+                    <h4>快速导航</h4>
+                    <ul>
+                        <li><a href="index.html">首页</a></li>
+                        <li><a href="category.html">美食分类</a></li>
+                        <li><a href="message.html">留言反馈</a></li>
+                        <li><a href="about.html">关于我们</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col contact">
+                    <h4>联系我们</h4>
+                    <p>📍 大学城校区 · 学生活动中心</p>
+                    <p>✉️ campusfood@example.edu</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                © 2026 校园食光 Campus Food · Web前端课程项目
+            </div>
+        </div>
+    </footer>
+
+    <button class="back-top" aria-label="返回顶部">↑</button>
+
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

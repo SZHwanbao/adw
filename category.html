@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>美食分类 | 校园食光</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="container nav-inner">
+            <a href="index.html" class="logo"><span class="logo-icon">🍜</span>校园食光</a>
+            <button class="nav-toggle" aria-label="菜单">☰</button>
+            <nav class="nav-links">
+                <a href="index.html">首页</a>
+                <a href="category.html" class="active">美食分类</a>
+                <a href="detail.html?id=1">美食详情</a>
+                <a href="message.html">留言反馈</a>
+                <a href="about.html">关于我们</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="page-banner">
+        <h1>美食分类</h1>
+        <p>左边选类型，右边看菜，想吃啥点哪类</p>
+        <div class="breadcrumb"><a href="index.html">首页</a> / 美食分类</div>
+    </section>
+
+    <div class="container">
+        <div class="category-layout">
+            <!-- 左侧品类侧边栏 -->
+            <aside class="cat-sidebar">
+                <h3>品类导航</h3>
+                <ul id="catList"></ul>
+            </aside>
+
+            <!-- 右侧菜品列表 -->
+            <main class="cat-main">
+                <div class="filter-bar">
+                    <div class="result-count">共 <b id="resultCount">0</b> 款美食</div>
+                    <div class="sorts">
+                        <button data-sort="default" class="active">综合</button>
+                        <button data-sort="sales">销量</button>
+                        <button data-sort="rating">评分</button>
+                        <button data-sort="price">价格</button>
+                    </div>
+                </div>
+                <div class="food-grid" id="catGrid"></div>
+            </main>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom" style="border:none;">
+                © 2026 校园食光 Campus Food · Web前端课程项目
+            </div>
+        </div>
+    </footer>
+
+    <button class="back-top" aria-label="返回顶部">↑</button>
+
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        (function () {
+            const params = new URLSearchParams(location.search);
+            let curCat = params.get("cat") || "all";
+            let curSort = "default";
+
+            const counts = {};
+            FOODS.forEach(f => counts[f.cat] = (counts[f.cat] || 0) + 1);
+
+            // 渲染侧边栏
+            const catList = document.getElementById("catList");
+            function renderSidebar() {
+                catList.innerHTML = CATEGORIES.map(c => {
+                    const n = c.id === "all" ? FOODS.length : (counts[c.id] || 0);
+                    return `<li><a href="?cat=${c.id}" data-cat="${c.id}" class="${c.id === curCat ? "active" : ""}">
+                        <span>${c.emoji}</span> ${c.name}
+                        <span class="count">${n}</span>
+                    </a></li>`;
+                }).join("");
+                catList.querySelectorAll("a").forEach(a => {
+                    a.addEventListener("click", function (e) {
+                        e.preventDefault();
+                        curCat = this.dataset.cat;
+                        history.replaceState(null, "", "?cat=" + curCat);
+                        renderSidebar();
+                        renderGrid();
+                    });
+                });
+            }
+
+            function renderGrid() {
+                let list = curCat === "all" ? [...FOODS] : FOODS.filter(f => f.cat === curCat);
+                if (curSort === "sales") list.sort((a, b) => b.sales - a.sales);
+                else if (curSort === "rating") list.sort((a, b) => b.rating - a.rating);
+                else if (curSort === "price") list.sort((a, b) => a.price - b.price);
+
+                document.getElementById("resultCount").textContent = list.length;
+                document.getElementById("catGrid").innerHTML =
+                    list.length ? list.map(f => foodCardHTML(f)).join("")
+                                : '<p style="grid-column:1/-1;text-align:center;color:#999;padding:40px;">这个分类还没有美食，过段时间再来看看～</p>';
+            }
+
+            // 排序按钮
+            document.querySelectorAll(".sorts button").forEach(btn => {
+                btn.addEventListener("click", function () {
+                    document.querySelectorAll(".sorts button").forEach(b => b.classList.remove("active"));
+                    this.classList.add("active");
+                    curSort = this.dataset.sort;
+                    renderGrid();
+                });
+            });
+
+            renderSidebar();
+            renderGrid();
+        })();
+    </script>
+</body>
+</html>
